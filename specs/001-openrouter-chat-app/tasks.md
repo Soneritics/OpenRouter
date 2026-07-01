@@ -46,13 +46,13 @@ test coverage).
 - [ ] T009 [P] Define domain types in `src/types/domain.ts` (Model, Message, Conversation, ApiKeyState, UserPreferences incl. `recentModels`, SessionSelections, Screen) per data-model.md
 - [ ] T010 [P] Implement local-storage helpers in `src/state/persist.ts` (keys `openrouter.apiKey|lastModel|lastInstruction|recentModels`; get/set/remove; graceful fallback when storage is unavailable)
 - [ ] T011 [P] Create instruction config in `src/config/instructions.ts` (`INSTRUCTIONS` with `Clown`/`Researcher`, `NO_INSTRUCTIONS` default)
-- [ ] T012 [P] Implement `fetchModels()` in `src/api/openrouter.ts` (GET /models, Bearer auth, map to `{id, name}`, treat non-2xx/empty as load failure) per contracts/openrouter-api.md
-- [ ] T013 Implement `streamChat()` in `src/api/openrouter.ts` (POST /chat/completions `stream:true`, `AbortController`, SSE reader parsing `data:` chunks and `[DONE]`, stop applying chunks on abort, no app-level timeout per FR-032a) (depends on T009)
+- [ ] T012 [P] Implement `fetchModels()` in `src/api/openrouter.ts` (GET /models, Bearer auth only — no attribution headers; map to `{id, name}`; exclude duplicate/malformed entries per FR-013c; treat non-2xx/empty as load failure) per contracts/openrouter-api.md
+- [ ] T013 Implement `streamChat()` in `src/api/openrouter.ts` (POST /chat/completions `stream:true`, `AbortController`, SSE reader parsing `data:` chunks and `[DONE]`, stop applying chunks on abort, no app-level timeout per FR-032a; on an unparseable data line, surface a parse-error notice instead of the raw line per FR-030c) (depends on T009)
 - [ ] T014 [P] Implement request-context assembly in `src/lib/context.ts` (always include selected instruction as `system`; append last-N non-cancelled history) per FR-025/FR-025a (depends on T009)
 - [ ] T015 Implement Zustand store in `src/state/store.ts` with preferences + session + conversation slices and the `Screen` state machine; conversation state is in-memory only (FR-033) (depends on T009, T010)
 - [ ] T016 [P] Create MSW handlers in `tests/mocks/handlers.ts` for GET /models (success/empty/error) and POST /chat/completions (SSE stream, mid-stream error, pre-stream 500) (depends on T009)
 - [ ] T017 [P] Build shared `Button` primitive in `src/components/Button.tsx` (keyboard/focus accessible)
-- [ ] T018 Build app shell + screen router in `src/App.tsx` (renders the active screen from store state) (depends on T015)
+- [ ] T018 Build app shell + screen router in `src/App.tsx` (renders the active screen from store state; on screen change, move keyboard focus to the new screen with a smooth transition effect per FR-038) (depends on T015)
 - [ ] T019 [P] Add web-vitals reporting hook in `src/lib/vitals.ts` (LCP/INP/CLS) for perf assertions
 - [ ] T020 [P] Unit test the SSE parser and abort behavior of `streamChat()` in `tests/unit/openrouter.test.ts` (depends on T013, T016)
 - [ ] T021 [P] Unit test context assembly (instruction always present, N-limit, cancelled excluded) in `tests/unit/context.test.ts` (depends on T014)
@@ -179,7 +179,7 @@ instruction applies only to subsequent turns; the message-count control opens a 
 - [ ] T058 [P] Add axe accessibility assertions across screens (keyboard, focus, labels, live region, error-not-by-color) in `tests/e2e/a11y.spec.ts` (FR-034/SC-008/SC-009)
 - [ ] T059 [P] Implement route/screen-level code splitting + lazy loading and assert Core Web Vitals budgets (LCP<2.5s, INP<200ms, CLS<0.1) via web-vitals in `tests/e2e/perf.spec.ts` (FR-035/SC-010)
 - [ ] T060 [P] Responsive-layout pass (mobile→desktop breakpoints, bottom-anchored input, reflow/zoom) per FR-036
-- [ ] T061 [P] Security test: assert the API key never appears in errors/logs and that raw HTML in model output does not execute, in `tests/unit/security.test.ts` (FR-001a/FR-020b)
+- [ ] T061 [P] Security test: assert the API key never appears in errors/logs, that raw HTML in model output does not execute, and that no analytics/third-party network calls are made, in `tests/unit/security.test.ts` (FR-001a/FR-020b/FR-037)
 - [ ] T062 [P] Add `README.md` (setup via Corepack/pnpm, scripts, CI) and document how to edit `src/config/instructions.ts` and the recently-used-models cap
 - [ ] T063 Run all quickstart.md validation scenarios A–F and fix any gaps
 - [ ] T064 Final quality gate: `pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:e2e && pnpm audit` all green (zero warnings) — mirrors CI (T008)

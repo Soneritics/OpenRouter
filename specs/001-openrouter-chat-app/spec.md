@@ -177,6 +177,10 @@ it within the allowed range; confirm the instruction set stays as selected.
   instructions" is the active default.
 - **Stale recently-used models**: Recently-used model ids that are absent from the current
   model list are omitted from the pinned entries and do not cause an error.
+- **Duplicate/malformed model entries**: Duplicate or malformed entries in the returned model
+  list need not be shown; they may be excluded without error (FR-013c).
+- **Unparseable stream line**: If a streamed data line cannot be parsed, the raw line is not
+  shown; an error indicating the line could not be parsed is shown instead (FR-030c).
 - **Local storage unavailable**: If local storage cannot be read or written (e.g. private
   mode or quota exceeded), the app falls back to session-only behavior — the user may still
   enter a key and use the app for the session, but preferences are not persisted.
@@ -226,6 +230,8 @@ it within the allowed range; confirm the instruction set stays as selected.
   selection. The search MUST be keyboard-operable and accessible (WCAG 2.2 AA).
 - **FR-013b**: The system MUST maintain a short list of recently-used model ids (most-recent
   first) in local storage to drive the pinned entries in FR-013a.
+- **FR-013c**: The system MAY exclude duplicate or malformed model entries from the list; such
+  invalid entries do not have to be shown, and their exclusion MUST NOT cause an error.
 - **FR-014**: The system MUST display a dropdown titled "instructions" whose options are
   loaded from a static, provided configuration of named instruction texts.
 - **FR-015**: The instructions configuration MUST be provided as an editable static
@@ -289,6 +295,9 @@ it within the allowed range; confirm the instruction set stays as selected.
 - **FR-030b**: After an API error, the system MUST re-enable the message input and restore the
   just-sent message text into the input field, allowing the user to edit, resend, or discard
   it. The system MUST NOT automatically retry the failed request.
+- **FR-030c**: If a streamed data line cannot be parsed, the system MUST NOT display the raw
+  unparseable line. Instead it MUST show an error (in the error color) indicating that a line
+  of the response could not be parsed.
 
 **Cross-cutting**
 
@@ -316,6 +325,10 @@ it within the allowed range; confirm the instruction set stays as selected.
 - **FR-036**: The application MUST be responsive from mobile to desktop breakpoints, with the
   bottom-anchored input and controls remaining usable on small screens, and MUST support
   browser zoom/reflow without loss of content or function per WCAG 2.2 AA.
+- **FR-037**: The application MUST NOT collect analytics or send any user data to third parties.
+  The only outbound network communication is with OpenRouter, using the user-supplied API key.
+- **FR-038**: When transitioning between screens, the system MUST move keyboard focus to the
+  newly presented screen and MUST render the transition smoothly with a transition effect.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -379,6 +392,11 @@ it within the allowed range; confirm the instruction set stays as selected.
   (FR-030), with the API key never included in the message.
 - Assistant markdown is rendered with a sanitizing renderer that disables raw HTML by default
   (FR-020b); no additional HTML allow-list is configured for this version.
+- No reduced-motion / prefers-reduced-motion handling is required for this version; motion
+  effects (streaming, loaders, tooltips, screen transitions) are intentionally in scope without
+  a reduced-motion variant.
+- No optional attribution headers (e.g. HTTP-Referer / X-Title) are sent to OpenRouter; only the
+  Authorization header carrying the user-supplied API key is required.
 - Communication with OpenRouter occurs over HTTPS; the API key is transmitted only to
   authenticate with OpenRouter and never sent to any other origin.
 - The message input on both starter and conversation screens is submitted via the Enter key;

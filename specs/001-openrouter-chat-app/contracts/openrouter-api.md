@@ -2,7 +2,8 @@
 
 The app consumes two OpenRouter endpoints. Base URL: `https://openrouter.ai/api/v1`.
 Auth header on every request: `Authorization: Bearer <API_KEY>`.
-Optional attribution headers: `HTTP-Referer: <app url>`, `X-Title: <app name>`.
+Optional attribution headers (`HTTP-Referer`, `X-Title`) are **not** sent in this version
+(FR — Assumptions).
 
 ## 1. List Models — `GET /models`
 
@@ -28,7 +29,8 @@ Authorization: Bearer <API_KEY>
 ```
 
 - The app lists **all** returned models, unfiltered (FR-013), mapping each to
-  `{ id, name ?? id }`.
+  `{ id, name ?? id }`. Duplicate or malformed entries need not be shown and may be excluded
+  without error (FR-013c).
 
 **Failure handling**
 
@@ -82,6 +84,8 @@ data: [DONE]
 - Each `data:` line (except `[DONE]`) is a JSON chunk; concatenate
   `choices[0].delta.content` into the assistant message as it arrives (FR-020a).
 - Stream ends at `data: [DONE]` → message `status = complete`.
+- If a `data:` line cannot be parsed as JSON, the raw line is **not** displayed; an error
+  notice indicating the line could not be parsed is shown instead (FR-030c).
 
 **Cancellation** (FR-028, FR-029)
 
