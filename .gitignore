@@ -23,7 +23,5 @@ Thumbs.db
 coverage/
 
 # Other
-.github
 .git
 .vscode
-.specify
