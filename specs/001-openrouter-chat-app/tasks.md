@@ -52,7 +52,7 @@ test coverage).
 - [ ] T015 Implement Zustand store in `src/state/store.ts` with preferences + session + conversation slices and the `Screen` state machine; conversation state is in-memory only (FR-033) (depends on T009, T010)
 - [ ] T016 [P] Create MSW handlers in `tests/mocks/handlers.ts` for GET /models (success/empty/error) and POST /chat/completions (SSE stream, mid-stream error, pre-stream 500) (depends on T009)
 - [ ] T017 [P] Build shared `Button` primitive in `src/components/Button.tsx` (keyboard/focus accessible)
-- [ ] T018 Build app shell + screen router in `src/App.tsx` (renders the active screen from store state; on screen change, move keyboard focus to the new screen with a smooth transition effect per FR-038) (depends on T015)
+- [ ] T018 Build app shell + screen router in `src/App.tsx` (renders the active screen from store state; on screen change, move keyboard focus to the new screen with a smooth transition effect that honors `prefers-reduced-motion` per FR-038) (depends on T015)
 - [ ] T019 [P] Add web-vitals reporting hook in `src/lib/vitals.ts` (LCP/INP/CLS) for perf assertions
 - [ ] T020 [P] Unit test the SSE parser and abort behavior of `streamChat()` in `tests/unit/openrouter.test.ts` (depends on T013, T016)
 - [ ] T021 [P] Unit test context assembly (instruction always present, N-limit, cancelled excluded) in `tests/unit/context.test.ts` (depends on T014)

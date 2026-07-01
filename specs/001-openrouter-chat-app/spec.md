@@ -328,7 +328,9 @@ it within the allowed range; confirm the instruction set stays as selected.
 - **FR-037**: The application MUST NOT collect analytics or send any user data to third parties.
   The only outbound network communication is with OpenRouter, using the user-supplied API key.
 - **FR-038**: When transitioning between screens, the system MUST move keyboard focus to the
-  newly presented screen and MUST render the transition smoothly with a transition effect.
+  newly presented screen and MUST render the transition smoothly with a transition effect. The
+  transition effect MUST respect the user's `prefers-reduced-motion` setting, reducing or
+  disabling the motion when reduced motion is preferred (focus still moves to the new screen).
 
 ### Key Entities *(include if feature involves data)*
 
@@ -392,9 +394,9 @@ it within the allowed range; confirm the instruction set stays as selected.
   (FR-030), with the API key never included in the message.
 - Assistant markdown is rendered with a sanitizing renderer that disables raw HTML by default
   (FR-020b); no additional HTML allow-list is configured for this version.
-- No reduced-motion / prefers-reduced-motion handling is required for this version; motion
-  effects (streaming, loaders, tooltips, screen transitions) are intentionally in scope without
-  a reduced-motion variant.
+- No broad reduced-motion handling is required for this version — motion effects (streaming,
+  loaders, tooltips) are intentionally in scope without a reduced-motion variant — with one
+  exception: the screen-transition effect MUST honor `prefers-reduced-motion` per FR-038.
 - No optional attribution headers (e.g. HTTP-Referer / X-Title) are sent to OpenRouter; only the
   Authorization header carrying the user-supplied API key is required.
 - Communication with OpenRouter occurs over HTTPS; the API key is transmitted only to

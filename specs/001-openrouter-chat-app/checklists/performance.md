@@ -42,7 +42,7 @@ and WCAG 2.2 AA coverage. These items test the requirements as written, not the 
 - [x] CHK021 - Are color-contrast requirements defined for normal text, and specifically for the red error tint? [Spec §SC-009, §FR-034]
 - [x] CHK022 - Is error identification required to rely on more than color alone (icon/text), per WCAG use-of-color? [Spec §SC-009, §FR-034]
 - [x] CHK023 - Are accessibility requirements stated consistently across all five screens? [Spec §FR-034 ("across all screens")]
-- [x] CHK024 - Are reduced-motion / animation-preference requirements defined (streaming, loaders, tooltips)? [Decided — Spec §Assumptions: no reduced-motion handling required this version]
+- [x] CHK024 - Are reduced-motion / animation-preference requirements defined (streaming, loaders, tooltips)? [Decided — Spec §Assumptions: no broad reduced-motion handling required, except the screen transition which honors prefers-reduced-motion (FR-038)]
 
 ## Responsiveness (Layout)
 
@@ -68,6 +68,7 @@ and WCAG 2.2 AA coverage. These items test the requirements as written, not the 
 
 - **Evaluation (2026-07-01)**: 35/35 pass. Performance (FR-035/SC-010), accessibility
   (FR-034/SC-008/SC-009), and responsiveness (FR-036) were adopted as explicit acceptance
-  criteria via clarification Q12. Reduced-motion is out of scope (Assumptions) and cross-screen
-  focus management with a smooth transition is specified (FR-038).
+  criteria via clarification Q12. Broad reduced-motion handling is out of scope (Assumptions)
+  except the screen transition, which honors `prefers-reduced-motion`; cross-screen focus
+  management with a smooth transition is specified (FR-038).
 - This is a requirements-quality gate, not an audit of a running build (no Lighthouse/axe runs).
